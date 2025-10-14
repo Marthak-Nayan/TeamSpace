@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Exam Page</title>
+</head>
+<body>
+  <h2 id="status">Exam in progress...</h2>
+
+  <form id="examForm" action="submit_exam.php" method="post">
+    <!-- exam questions -->
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    let warningCount = 0;
+    const statusTag = document.getElementById("status");
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        warningCount++;
+        statusTag.textContent = "You switched tabs! Warning " + warningCount;
+
+        if (warningCount >= 3) {
+          statusTag.textContent = "Exam auto-submitted due to multiple tab switches!";
+          // Auto-submit form or logout
+          document.getElementById("examForm").submit();
+        }
+      } else {
+        statusTag.textContent = "Back to exam. Stay focused!";
+      }
+    });
+  </script>
+</body>
+</html>
