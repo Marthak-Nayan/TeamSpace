@@ -48,7 +48,7 @@ export default function ChatPage() {
     socketInstance.emit("join-room", roomID, username);
 
     socketInstance.on("chat-message", (msg) => {
-      setMessages((prev) => [...prev, msg]);
+    setMessages((prev) => [...prev, msg]);
     });
 
     return () => {
@@ -65,7 +65,7 @@ export default function ChatPage() {
   const downloadImage = (url) => {
     const link = document.createElement("a");
     link.href = url;
-    link.download = "chat-image"; // you can set filename here
+    link.download = "Image";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -75,38 +75,24 @@ export default function ChatPage() {
   const sendMessage = async () => {
     if ((!messageInput.trim() && !fileInput) || !socket || !roomID || !username) return;
 
-    if (fileInput ) {
+    if (fileInput ) 
+    {
+      const fileName = fileInput.name.toLowerCase();
 
-    const fileName = fileInput.name.toLowerCase();
+      const ext = fileName.substring(fileName.lastIndexOf(".") + 1);
 
-    const ext = fileName.substring(fileName.lastIndexOf(".") + 1);
+      const allowedExtensions = [ "jpg", "jpeg", "png", "gif", "bmp", "ico", "webp", 
+        "avif", "svg", "apng", "tiff", "tif", "heic", "heif"];
 
-    const allowedExtensions = [
-    "jpg",
-    "jpeg",
-    "png",
-    "gif",
-    "bmp",
-    "ico",
-    "webp",
-    "avif",
-    "svg",
-    "apng",
-    "tiff",
-    "tif",
-    "heic",
-    "heif",
-  ];
-
-    if (!allowedExtensions.includes(ext) || !fileInput.type.startsWith("image/")) {
-      alert(
-        `'${fileInput.name}' is not a supported image type.\n\nAllowed types:\n${allowedExtensions.join(
-          ", "
-        )}`
-      );
-      setFileInput(null);
-      return;
-    }
+      if (!allowedExtensions.includes(ext) || !fileInput.type.startsWith("image/")) {
+        alert(
+          `'${fileInput.name}' is not a supported image type.\n\nAllowed types:\n${allowedExtensions.join(
+            ", "
+          )}`
+        );
+        setFileInput(null);
+        return;
+      }
 
       const formData = new FormData();
       formData.append("file", fileInput);

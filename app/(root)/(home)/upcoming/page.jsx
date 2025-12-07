@@ -322,13 +322,6 @@ const MeetingSchedulePage = () => {
 
     try {
       if (!client) throw new Error("Stream client not initialized");
-
-      // const call = client.call('default', meeting._id);
-      // if (!call) throw new Error('Failed to create meeting');
-
-      // await call.updateCallMembers({
-      //   update_members: [{ user_id: currentUser.id, role: 'user' }],
-      // });
       toast.success("Joining meeting...");
       // router.push(`/meeting/${call.id}`);
       router.push(`/meeting/${meeting._id}`);
